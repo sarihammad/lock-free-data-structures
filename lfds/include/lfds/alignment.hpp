@@ -1,0 +1,23 @@
+#pragma once
+
+#include <cstddef>
+#include <new>
+
+namespace lfds {
+
+inline constexpr std::size_t cacheline =
+#ifdef __cpp_lib_hardware_interference_size
+    std::hardware_destructive_interference_size;
+#else
+    64;
+#endif
+
+template <typename T>
+struct cacheline_padded {
+  alignas(cacheline) T value;
+
+  cacheline_padded() = default;
+  explicit cacheline_padded(const T& v) : value(v) {}
+};
+
+} // namespace lfds
