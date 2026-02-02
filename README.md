@@ -1,6 +1,6 @@
-# Lock-Free Data Structures Library (C++23)
+# Lock-Free Data Structures Library
 
-Production-grade, header-first lock-free data structures with documented progress guarantees and memory ordering. Minimal dependencies (C++23 only).
+Lock-free data structures with documented progress guarantees and memory ordering.
 
 ## Included
 
