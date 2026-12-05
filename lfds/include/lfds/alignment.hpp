@@ -17,7 +17,8 @@ struct cacheline_padded {
   alignas(cacheline) T value;
 
   cacheline_padded() = default;
-  explicit cacheline_padded(const T& v) : value(v) {}
+  template <typename U>
+  explicit cacheline_padded(U&& v) : value(static_cast<U&&>(v)) {}
 };
 
 } // namespace lfds

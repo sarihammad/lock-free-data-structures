@@ -78,6 +78,9 @@ if (LFDS_BUILD_BENCH)
   add_executable(bench_pool lfds/bench/bench_pool.cpp)
   target_link_libraries(bench_pool PRIVATE lfds::lfds)
 
+  add_executable(bench_vs_mutex lfds/bench/bench_vs_mutex.cpp)
+  target_link_libraries(bench_vs_mutex PRIVATE lfds::lfds)
+
   add_executable(bench_reclamation lfds/bench/bench_reclamation.cpp)
   target_link_libraries(bench_reclamation PRIVATE lfds::lfds)
 endif()
